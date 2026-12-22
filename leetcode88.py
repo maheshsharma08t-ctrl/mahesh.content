@@ -10,5 +10,5 @@ for j in range(n):
     y.append(nums2[j])
         
 y.sort()   
-nums1=y   
+nums1[:]=y   
 print(nums1)
