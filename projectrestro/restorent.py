@@ -1,5 +1,6 @@
 menulist={'burger':50 , "pizza":100, "koffe":65,"witch":60}
 orderlist={}
+total=0
 def menudisplay():
 
     for item  in menulist.items():
@@ -18,7 +19,7 @@ def orderadd():
             if user_item not in orderlist:
                 orderlist[user_item]=quantity_item
                 print(orderlist)
-
+                
             else:
                 orderlist[user_item]+=quantity_item
                 print(orderlist)
