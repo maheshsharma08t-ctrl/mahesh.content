@@ -4,7 +4,10 @@ for i in range(len(nums)):
      
         if(nums[i]==target):
            print (i)
+           break
         elif(nums[i]>target):
 
              print(i)
-else: print(i+1)
+             break
+else:
+     print(i+1)
