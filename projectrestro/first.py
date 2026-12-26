@@ -1,33 +1,61 @@
 
 import streamlit as st
 
-menulist = {'burger':50, "pizza":100, "koffe":65, "witch":60}
-orderlist = {}
+menulist = {"pizza": 100, "burger": 50, "koffe": 50, "witch": 60}
+ordered_list = {}
+
+if "ordered_list" not in st.session_state:
+    st.session_state.ordered_list = {}
+
+if "total" not in st.session_state:
+    st.session_state.total = 0
+
 
 def menudisplay():
+    st.subheader("Menu")
 
     for item in menulist.items():
-        st.write(f"menu item : {item[0]} and prices : {item[1]}")
+        st.write(f"{item[0]} : ₹{item[1]}")
 
 
-def orderadd():
+def orderlist():
+    ordered_item = st.selectbox("Enter your order:", menulist.keys())
 
-    user_item = st.selectbox("Enter your order:", menulist.keys())
-
-    quantity_item = st.number_input("Enter quantity:", min_value=1, step=1)
+    ordered_quantity = st.number_input(
+        "Enter quantity:",
+        min_value=1,
+        step=1
+    )
 
     if st.button("Add Order"):
 
-        if user_item in menulist:
+        if ordered_item not in st.session_state.ordered_list:
+            st.session_state.ordered_list[ordered_item] = ordered_quantity
+        else:
+            st.session_state.ordered_list[ordered_item] += ordered_quantity
 
-            if user_item not in orderlist:
-                orderlist[user_item] = quantity_item
+        st.session_state.total = 0
 
-            else:
-                orderlist[user_item] += quantity_item
+        for item in st.session_state.ordered_list:
+            st.session_state.total += (
+                menulist[item] * st.session_state.ordered_list[item]
+            )
 
-            st.write(orderlist)
+        st.success("Order Added!")
 
+
+st.title("Restaurant Ordering System")
 
 menudisplay()
-orderadd()
+
+st.divider()
+
+orderlist()
+
+st.subheader("Your Ordered Items")
+
+st.write(st.session_state.ordered_list)
+
+st.subheader("Total Bill")
+
+st.write(f"₹{st.session_state.total}")
